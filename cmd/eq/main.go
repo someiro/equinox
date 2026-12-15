@@ -15,7 +15,28 @@ func main() {
     os.Exit(1)
   }
   
-  slice := strings.Split(args[1], "")
+  base := strings.Split(args[1], "")
+  var sb strings.Builder
+  var sbResult string
+  var slice []string  
+  
+  for i := 0; i < len(base); i ++ {
+    if base[i] == "+" || base[i] == "-" {
+      sbResult = sb.String()
+      slice = append(slice, sbResult)
+      slice = append(slice, base[i])
+      sb.Reset()
+    } else if base[i] == " " || base[i] == "\n" || base[i] == "\t" {
+      continue
+    } else {
+      sb.WriteString(base[i])
+    }
+  }
+  
+  sbResult = sb.String()
+  slice = append(slice, sbResult)
+  sb.Reset()
+
   var now, next, prev string
 
   for i := 0; i < len(slice); i ++ {
